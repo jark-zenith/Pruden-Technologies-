@@ -25,6 +25,8 @@ jobs:
         run: npm run build
       - name: Agent tool permission tests
         run: node --test server/ai-workforce.test.mjs
+      - name: Ivy delegation policy tests
+        run: node --test server/ivy-delegation-policy.test.mjs
       - name: Ivy capability status tests
         run: node --test server/ivy-capabilities.test.mjs
       - name: Project Intelligence Bridge policy tests
