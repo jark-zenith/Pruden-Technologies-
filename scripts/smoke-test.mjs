@@ -39,6 +39,9 @@ async function main() {
   const protectedBeforeUnlock = await fetch(`${baseUrl}/api/ivy/status`);
   if (protectedBeforeUnlock.status !== 401) throw new Error(`Expected protected API to reject locked requests with 401, got ${protectedBeforeUnlock.status}`);
 
+  const protectedHealthBeforeUnlock = await fetch(`${baseUrl}/api/operations/health`);
+  if (protectedHealthBeforeUnlock.status !== 401) throw new Error(`Expected operational health to reject locked requests with 401, got ${protectedHealthBeforeUnlock.status}`);
+
   const status = await fetch(`${baseUrl}/api/auth/status`);
   if (!status.ok || (await status.json()).configured !== true) {
     throw new Error("Auth status did not report a configured test secret");
@@ -67,6 +70,13 @@ async function main() {
     headers: { cookie: cookie.split(";")[0] },
   });
   if (!protectedAfterUnlock.ok) throw new Error(`Expected protected API to allow unlocked requests, got ${protectedAfterUnlock.status}`);
+
+  const operationalHealth = await fetch(`${baseUrl}/api/operations/health`, { headers: { cookie: cookie.split(";")[0] } });
+  if (!operationalHealth.ok) throw new Error(`Expected operational health to allow unlocked requests, got ${operationalHealth.status}`);
+  const operationalSnapshot = await operationalHealth.json();
+  if (operationalSnapshot?.service?.status !== "alive" || operationalSnapshot?.missionExecution?.status !== "not_ready") {
+    throw new Error(`Unexpected operational health snapshot: ${JSON.stringify(operationalSnapshot)}`);
+  }
 
   const unlockedStatus = await fetch(`${baseUrl}/api/auth/status`, {
     headers: { cookie: cookie.split(";")[0] },
