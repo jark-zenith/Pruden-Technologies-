@@ -25,9 +25,19 @@ jobs:
         run: npm run build
       - name: Agent tool permission tests
         run: node --test server/ai-workforce.test.mjs
+      - name: Mission execution contract tests
+        run: node --test server/mission-contract.test.mjs
+      - name: Ivy capability status tests
+        run: node --test server/ivy-capabilities.test.mjs
       - name: Project Intelligence Bridge policy tests
         run: node --test server/project-intelligence-bridge.test.mjs
       - name: Atlas web research tool tests
         run: node --test server/research-web.test.mjs
+      - name: Read-only migration history audit tests
+        run: |
+          node --check scripts/migration-history-audit.mjs
+          node --test scripts/migration-history-audit.test.mjs
       - name: Backend infrastructure smoke test
         run: node scripts/smoke-test.mjs
+      - name: Mission ledger repository and migration contract tests
+        run: node --test server/mission-repository.test.mjs
