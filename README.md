@@ -150,7 +150,7 @@ The Twilio foundation adds a server-only outbound-call endpoint and signed Twili
 - Call records are stored in `pruden_ivy_calls`, which has RLS enabled and no access for browser `anon` or `authenticated` roles. The server uses `SUPABASE_SERVICE_ROLE_KEY` only.
 - The initial call reads a prepared PTMS update and offers keypad acknowledgement/replay. **Natural two-way AI voice conversation and automatic issue escalation are not enabled by this foundation.** They require a separately tested live audio/voice-agent bridge and an explicit call policy.
 
-Apply `supabase/migrations/20261102130000_ivy_twilio_calls.sql` to the intended Supabase project. Configure all five Twilio/Ivy variables in the private Render service, and ensure `SUPABASE_SERVICE_ROLE_KEY` is already configured there. In Twilio, configure no manual webhook URLs: PTMS supplies per-call HTTPS callback URLs.
+Apply `supabase/migrations/20261102114445_ivy_twilio_calls.sql` to the intended Supabase project. Configure all five Twilio/Ivy variables in the private Render service, and ensure `SUPABASE_SERVICE_ROLE_KEY` is already configured there. In Twilio, configure no manual webhook URLs: PTMS supplies per-call HTTPS callback URLs.
 
 API:
 - `POST /api/ivy/calls` with `{ "title": "...", "summary": "...", "severity": "info|warning|critical" }`
