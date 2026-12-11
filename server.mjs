@@ -146,7 +146,8 @@ registerProjectIntelligenceRoutes(app);
 registerIvyGmailRoutes(app);
 registerIvyMediaRoutes(app);
 registerAIWorkforceRoutes(app);
-app.get("/api/operations/health", (_req, res) => {
+app.get("/api/operations/health", (req, res) => {
+  if (!isUnlocked(req)) return res.status(401).json({ error: "Unlock PRUDEN Command to view operational health." });
   res.setHeader("Cache-Control", "no-store");
   res.json(buildOperationalHealthSnapshot({
     workforceDirectory: getAIWorkforceDirectory(),
