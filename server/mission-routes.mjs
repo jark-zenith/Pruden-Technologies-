@@ -34,8 +34,11 @@ function validateInput(body, allowedAgentIds) {
   if (!Array.isArray(body.assignedAgentIds) || body.assignedAgentIds.length < 1) {
     throw new TypeError("At least one registered specialist must be assigned.");
   }
-  if (body.assignedAgentIds.some(id => !allowedAgentIds.has(id) || id === "sentinel")) {
-    throw new TypeError("Only registered execution specialists may be assigned; Sentinel is reserved for independent verification.");
+  if (body.assignedAgentIds.some(id => !allowedAgentIds.has(id))) {
+    throw new TypeError("Only registered specialists may be assigned.");
+  }
+  if (body.assignedAgentIds.every(id => id === "sentinel")) {
+    throw new TypeError("At least one execution specialist must be assigned; Sentinel may only serve as the independent verifier.");
   }
   return body;
 }
