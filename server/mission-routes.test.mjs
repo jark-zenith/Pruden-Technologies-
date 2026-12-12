@@ -26,7 +26,7 @@ function makeHarness(createRepository) {
 
 const validBody = {
   objective: "Prepare a source-backed, read-only market research brief.",
-  assignedAgentIds: ["atlas"],
+  assignedAgentIds: ["atlas", "sentinel"],
   acceptanceCriteria: ["Original source URLs are recorded."]
 };
 
@@ -45,6 +45,10 @@ test("mission intake rejects unknown, reserved, and caller-controlled ownership 
   const second = makeHarness(async () => ({ ownerId: OWNER_ID, createMission: async () => { throw new Error("must not run"); } }));
   await second.handler({ headers: { authorization: "Bearer " + "x".repeat(32) }, body: { ...validBody, assignedAgentIds: ["sentinel"] } }, second.response);
   assert.equal(second.response.statusCode, 400);
+
+  const third = makeHarness(async () => ({ ownerId: OWNER_ID, createMission: async () => { throw new Error("must not run"); } }));
+  await third.handler({ headers: { authorization: "Bearer " + "x".repeat(32) }, body: { ...validBody, assignedAgentIds: ["sentinel"] } }, third.response);
+  assert.equal(third.response.statusCode, 400);
 });
 
 test("mission intake persists exactly one queued record scoped to the verified user", async () => {
@@ -73,6 +77,7 @@ test("mission intake persists exactly one queued record scoped to the verified u
   assert.equal(capturedRecord.requesterId, OWNER_ID);
   assert.equal(capturedRecord.events.length, 1);
   assert.equal(capturedRecord.events[0].type, "mission_queued");
+  assert.deepEqual(capturedRecord.assignedAgentIds, ["atlas", "sentinel"]);
   assert.deepEqual(capturedRecord.executorAgentIds, []);
 });
 
