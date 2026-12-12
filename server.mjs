@@ -21,7 +21,6 @@ import { getProjectIntelligenceStatus, registerProjectIntelligenceRoutes } from 
 import { getResearchStatus } from "./server/research-web.mjs";
 import { buildOperationalHealthSnapshot } from "./server/operational-health.mjs";
 import { createOwnerScopedMissionRepository } from "./server/mission-repository.mjs";
-import { createMissionRecord, appendMissionEvent } from "./server/mission-contract.mjs";
 import { registerMissionRoutes } from "./server/mission-routes.mjs";
 import { registerIvyTwilioWebhookRoutes, registerIvyTwilioRoutes, inspectIvyTwilioAccount, createIvyOwnerCall, sendIvyOwnerSms } from "./server/ivy-twilio.mjs";
 import { registerFinancialIntegrationRoutes, isExternalFinancialWebhookPath } from "./server/financial-integrations.mjs";
