@@ -43,7 +43,7 @@ test("mission intake rejects unknown, reserved, and caller-controlled ownership 
   assert.equal(response.statusCode, 400);
 
   const second = makeHarness(async () => ({ ownerId: OWNER_ID, createMission: async () => { throw new Error("must not run"); } }));
-  await second.handler({ headers: { authorization: "Bearer " + "x".repeat(32) }, body: { ...validBody, assignedAgentIds: ["sentinel"] } }, second.response);
+  await second.handler({ headers: { authorization: "Bearer " + "x".repeat(32) }, body: { ...validBody, assignedAgentIds: ["not-registered"] } }, second.response);
   assert.equal(second.response.statusCode, 400);
 
   const third = makeHarness(async () => ({ ownerId: OWNER_ID, createMission: async () => { throw new Error("must not run"); } }));
