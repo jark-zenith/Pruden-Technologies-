@@ -29,6 +29,10 @@ jobs:
         run: node --test server/ivy-delegation-policy.test.mjs
       - name: Mission execution contract tests
         run: node --test server/mission-contract.test.mjs
+      - name: Authenticated mission intake tests
+        run: |
+          node --check server/mission-routes.mjs
+          node --test server/mission-routes.test.mjs
       - name: Ivy capability status tests
         run: node --test server/ivy-capabilities.test.mjs
       - name: Project Intelligence Bridge policy tests
