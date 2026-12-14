@@ -105,6 +105,13 @@ test("engineering writes require exact repository allowlists, a feature branch, 
     actionClass: "feature_branch_write",
     resource: { repository: "jark-zenith/Pruden-Technologies-", branch: "feature/no-pr", defaultBranch: "main", pullRequestOnly: false }
   }).code, "pull_request_required");
+  assert.equal(request({
+    agentId: "forge",
+    toolkit: "github",
+    toolSlug: "create_branch",
+    actionClass: "feature_branch_write",
+    resource: { repository: "jark-zenith/Pruden-Technologies-", branch: "ptms/../../main", defaultBranch: "main", pullRequestOnly: true }
+  }).code, "feature_branch_required");
 });
 
 test("draft-capable agents may draft but external sends and publishing require founder approval", () => {
