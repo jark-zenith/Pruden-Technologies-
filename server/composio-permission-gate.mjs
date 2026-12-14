@@ -125,7 +125,7 @@ export function authorizeComposioToolRequest({
     if (!exactListHas(context.writeRepositories, resource.repository)) {
       return deny("repository_write_not_allowlisted", "The repository is not in the server-side write allowlist.");
     }
-    if (!nonEmpty(branch) || branch === defaultBranch || !/^(ptms|feature)\/[A-Za-z0-9._/-]+$/.test(branch)) {
+    if (!nonEmpty(branch) || branch === defaultBranch || !/^(?:ptms|feature)\/[A-Za-z0-9][A-Za-z0-9_-]*(?:\/[A-Za-z0-9][A-Za-z0-9_-]*)*$/.test(branch)) {
       return deny("feature_branch_required", "Engineering writes are restricted to named ptms/ or feature/ branches, never the default branch.");
     }
     if (pullRequestOnly !== true) {
