@@ -29,7 +29,7 @@ The caller must construct these inputs server-side. Never accept tool metadata, 
 | Mira | Drafts only |
 | Forge, Pixel, Stack, Vector | Repository reads and allowlisted feature-branch writes submitted as PRs |
 | Sentinel | Public/workspace/repository reads only; never writes |
-| Lumi, Motion | Drafts; publishing only with exact founder approval |
+| Lumi, Motion | Drafts only; publishing is hard-denied |
 | Relay, Vault | Workspace reads and drafts |
 
 ## Mandatory denials and approval gates
@@ -38,8 +38,8 @@ The caller must construct these inputs server-side. Never accept tool metadata, 
 - Public research cannot access private, customer, or finance data.
 - Workspace reads must match the authenticated owner.
 - Engineering writes require the exact repository in both read and write allowlists, a non-default `ptms/` or `feature/` branch, and PR-only handling.
-- External sends, publishing, and paid actions require a founder approval matching the exact mission, run, toolkit, tool slug, action class, and resource, with valid issue/expiry timestamps. Ivy cannot approve its own access.
-- Destructive actions, production actions, permission changes, finance writes, and customer writes are hard-denied by this workforce gate.
+- External sends require a founder approval matching the exact mission, run, toolkit, tool slug, action class, and resource, with valid issue/expiry timestamps. Ivy cannot approve its own access. Paid actions remain unavailable to workforce agents.
+- Publishing, destructive actions, production actions, permission changes, finance writes, and customer writes are hard-denied by this workforce gate.
 
 ## Explicit non-claims
 
