@@ -132,6 +132,13 @@ test("draft-capable agents may draft but external sends and publishing require f
   });
   assert.equal(send.code, "founder_approval_required");
   assert.equal(send.requiresApproval, true);
+  assert.equal(request({
+    agentId: "echo",
+    toolkit: "mail",
+    toolSlug: "send",
+    actionClass: "external_send",
+    resource: null
+  }).code, "approval_resource_required");
   const approved = request({
     agentId: "echo",
     toolkit: "mail",
