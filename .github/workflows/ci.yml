@@ -27,6 +27,8 @@ jobs:
         run: node --test server/ai-workforce.test.mjs
       - name: Ivy delegation policy tests
         run: node --test server/ivy-delegation-policy.test.mjs
+      - name: Composio permission gate tests
+        run: node --test server/composio-permission-gate.test.mjs
       - name: Mission execution contract tests
         run: node --test server/mission-contract.test.mjs
       - name: Ivy capability status tests
