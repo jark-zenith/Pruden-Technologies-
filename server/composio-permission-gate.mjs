@@ -9,21 +9,22 @@ const AGENT_ACTIONS = Object.freeze({
   stack: new Set(["repository_read", "feature_branch_write"]),
   vector: new Set(["repository_read", "feature_branch_write"]),
   sentinel: new Set(["public_read", "workspace_read", "repository_read"]),
-  lumi: new Set(["draft", "publish"]),
-  motion: new Set(["draft", "publish"]),
+  lumi: new Set(["draft"]),
+  motion: new Set(["draft"]),
   relay: new Set(["workspace_read", "draft"]),
   vault: new Set(["workspace_read", "draft"])
 });
 
 const HARD_DENY = new Set([
   "destructive",
+  "publish",
   "production",
   "permission_change",
   "finance_write",
   "customer_write"
 ]);
 
-const APPROVAL_GATED = new Set(["external_send", "publish", "paid"]);
+const APPROVAL_GATED = new Set(["external_send", "paid"]);
 const VALID_ACTIONS = new Set([
   "public_read",
   "workspace_read",
