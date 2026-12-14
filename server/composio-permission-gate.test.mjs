@@ -196,10 +196,11 @@ test("Ivy cannot approve its own access and approval scope cannot be reused", ()
   }).code, "founder_approval_required");
 });
 
-test("destructive, production, permission, finance, and customer writes are hard denied", () => {
-  for (const actionClass of ["destructive", "production", "permission_change", "finance_write", "customer_write"]) {
+test("publishing, destructive, production, permission, finance, and customer writes are hard denied", () => {
+  for (const actionClass of ["publish", "destructive", "production", "permission_change", "finance_write", "customer_write"]) {
     assert.equal(request({ actionClass }).code, "hard_denied_action", actionClass);
   }
+  assert.equal(request({ agentId: "lumi", actionClass: "publish", toolkit: "design", toolSlug: "publish" }).code, "hard_denied_action");
 });
 
 test("approval timestamps must be valid, current, and scoped to the exact mission and run", () => {
