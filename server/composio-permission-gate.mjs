@@ -133,6 +133,9 @@ export function authorizeComposioToolRequest({
     }
   }
   if (APPROVAL_GATED.has(actionClass)) {
+    if (!resourceRef) {
+      return deny("approval_resource_required", "Approval-gated actions must identify the exact external resource or recipient.");
+    }
     if (!validApproval(approval, {
       agentId,
       missionId: mission.missionId,
